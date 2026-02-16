@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apna Ghar — Mountain Cabin Proposal 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ========== CSS VARIABLES ========== */
+    :root {
+      --green-dark: #1B4332;
+      --green-mid: #2D6A4F;
+      --green-light: #52B788;
+      --green-pale: #D8F3DC;
+      --brown: #7F5539;
+      --gold: #D4A373;
+      --gold-light: #E9C89B;
+      --cream: #FEFAE0;
+      --bg: #F8F9FA;
+      --white: #FFFFFF;
+      --dark: #1A1A2E;
+      --text: #343A40;
+      --text-light: #6C757D;
+      --red: #E07A5F;
+      --red-light: #FDECEA;
+      --blue: #0077B6;
+      --blue-light: #E3F2FD;
+      --amber: #F4A261;
+      --amber-light: #FFF8E1;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --radius-lg: 24px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ========== TYPOGRAPHY ========== */
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.2; }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ========== LAYOUT ========== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: var(--transition);
+    }
+    nav.scrolled { background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--green-dark);
+      background: var(--green-pale);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-menu a {
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .mobile-menu a:hover { background: var(--green-pale); color: var(--green-dark); }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1B4332 0%, #0B2520 50%, #1a1a2e 100%);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.05);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 40px;
+      background: var(--gold);
+      color: var(--dark);
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,163,115,0.4); }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator span {
+      display: block;
+      width: 24px;
+      height: 38px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-indicator span::after {
+      content: '';
+      width: 4px;
+      height: 8px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 2px;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scrollDot 2s infinite;
+    }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    @keyframes scrollDot { 0% { opacity: 1; top: 6px; } 100% { opacity: 0; top: 20px; } }
+
+    /* ========== OVERVIEW SECTION ========== */
+    .overview { background: var(--white); }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .overview-text h2 { margin-bottom: 20px; }
+    .overview-text p { color: var(--text-light); margin-bottom: 16px; }
+    .overview-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    }
+    .overview-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-top: 24px;
+    }
+    .highlight-box strong { color: var(--gold); }
+
+    /* ========== STAT CARDS ========== */
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .stat-icon { font-size: 2rem; margin-bottom: 12px; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ========== SITE CONDITIONS ========== */
+    .conditions { background: var(--white); }
+    .condition-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .condition-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: var(--transition);
+    }
+    .condition-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .condition-icon { font-size: 2rem; margin-bottom: 12px; }
+    .condition-card h4 { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 8px; color: var(--green-dark); }
+    .condition-card p { font-size: 0.9rem; color: var(--text-light); }
+    .condition-alert {
+      margin-top: 32px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #FFF3CD, #FFF8E1);
+      border-left: 4px solid var(--amber);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.95rem;
+    }
+    .condition-alert strong { color: var(--brown); }
+
+    /* ========== STRUCTURE SECTION ========== */
+    .structure-section { background: var(--bg); }
+    .structure-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .structure-tab {
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 2px solid rgba(0,0,0,0.08);
+      background: var(--white);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+    .structure-tab:hover { border-color: var(--green-light); color: var(--green-dark); }
+    .structure-tab.active {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+    .structure-panel { display: none; animation: fadeIn 0.4s ease; }
+    .structure-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .structure-details { }
+    .structure-details h3 {
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 20px;
+    }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .spec-list li .spec-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green-pale);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .spec-list li strong { color: var(--green-dark); }
+    .structure-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .structure-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .structure-image .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, var(--green-pale), var(--cream));
+    }
+
+    /* ========== TERRAIN SECTION ========== */
+    .terrain-section {
+      background: linear-gradient(135deg, #FFF8E1, #FFF3CD);
+      position: relative;
+    }
+    .terrain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .terrain-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .terrain-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .terrain-card p { font-size: 0.9rem; color: var(--text-light); }
+    .terrain-warning {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 2px solid var(--red);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .terrain-warning .warn-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .terrain-warning p { font-size: 0.9rem; }
+    .terrain-warning strong { color: var(--red); }
+
+    /* ========== ROOM CONFIGURATOR ========== */
+    .configurator { background: var(--white); }
+    .config-selector {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .config-btn {
+      padding: 20px 32px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(0,0,0,0.1);
+      background: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      min-width: 200px;
+    }
+    .config-btn:hover { border-color: var(--green-light); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .config-btn.active {
+      border-color: var(--green-dark);
+      background: var(--green-dark);
+      color: var(--white);
+      box-shadow: 0 8px 30px rgba(27,67,50,0.3);
+    }
+    .config-btn .config-rooms {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      display: block;
+    }
+    .config-btn.active .config-rooms { color: var(--gold); }
+    .config-btn .config-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+    .config-btn .config-size { font-size: 0.85rem; margin-top: 4px; opacity: 0.8; }
+
+    .config-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .summary-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .summary-card.total-area { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+    .summary-card.total-cost { background: linear-gradient(135deg, var(--green-pale), #B7E4C7); }
+    .summary-card.total-time { background: linear-gradient(135deg, #FFF3CD, #FFE082); }
+    .summary-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .summary-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* ========== BUDGET BREAKDOWN ========== */
+    .budget-section { padding-top: 0; }
+    .budget-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .budget-cat {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .budget-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .budget-cat-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .budget-cat-title .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .budget-cat-amount {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green-dark);
+    }
+    .budget-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      font-size: 0.85rem;
+    }
+    .budget-item:last-child { border-bottom: none; }
+    .budget-item-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+    .budget-item-cost { font-weight: 600; color: var(--text-light); white-space: nowrap; }
+    .budget-bar-wrapper {
+      height: 6px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 3px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .budget-bar {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0;
+    }
+    .budget-grand-total {
+      margin-top: 32px;
+      padding: 32px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      border-radius: var(--radius);
+      color: var(--white);
+      text-align: center;
+    }
+    .budget-grand-total .grand-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .budget-grand-total .grand-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .budget-grand-total .grand-sub {
+      font-size: 0.9rem;
+      opacity: 0.6;
+      margin-top: 8px;
+    }
+    .budget-note {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--blue-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--blue);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .room-addition-note {
+      margin-top: 24px;
+      padding: 20px 24px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+    }
+    .room-addition-note h4 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--brown); margin-bottom: 8px; }
+    .room-addition-note p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* ========== ELECTRICITY SECTION ========== */
+    .electricity { background: var(--bg); }
+    .elec-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .elec-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .elec-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .elec-card.recommended { border: 2px solid var(--green-mid); }
+    .elec-card-header {
+      padding: 24px 28px;
+      color: var(--white);
+    }
+    .elec-card.solar .elec-card-header { background: linear-gradient(135deg, #F59E0B, #D97706); }
+    .elec-card.wapda .elec-card-header { background: linear-gradient(135deg, var(--blue), #005F8A); }
+    .elec-card-header h3 { font-size: 1.3rem; }
+    .elec-card-header .elec-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .recommended-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .elec-card-body { padding: 24px 28px; }
+    .elec-card-body table { width: 100%; border-collapse: collapse; }
+    .elec-card-body td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.85rem;
+    }
+    .elec-card-body td:first-child { color: var(--text-light); }
+    .elec-card-body td:last-child { text-align: right; font-weight: 600; }
+    .elec-card-body tr:last-child td { border-bottom: none; }
+    .elec-pros { margin-top: 16px; }
+    .elec-pros li {
+      padding: 4px 0;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .elec-recommendation {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 2px solid var(--green-light);
+      text-align: center;
+    }
+    .elec-recommendation p { font-size: 0.95rem; }
+    .elec-recommendation strong { color: var(--green-dark); }
+
+    /* ========== BOUNDARY SECTION ========== */
+    .boundary-section { background: var(--white); }
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .boundary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px;
+      background: var(--bg);
+      border-radius: var(--radius);
+    }
+    .boundary-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green-pale);
+      border-radius: 12px;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .boundary-item h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--green-dark); }
+    .boundary-item p { font-size: 0.85rem; color: var(--text-light); margin-top: 4px; }
+    .boundary-item .boundary-cost {
+      font-weight: 700;
+      color: var(--green-mid);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    /* ========== PHASES TIMELINE ========== */
+    .phases-section { background: var(--bg); }
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--green-dark), var(--green-light), var(--gold));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 72px;
+      padding-bottom: 40px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      z-index: 2;
+    }
+    .timeline-content {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .timeline-content:hover { transform: translateX(4px); box-shadow: var(--shadow-lg); }
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timeline-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+    }
+    .timeline-cost {
+      padding: 4px 14px;
+      background: var(--green-pale);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .timeline-duration {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    .timeline-tasks { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .timeline-tasks li {
+      font-size: 0.85rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline-tasks li::before { content: ''; width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; flex-shrink: 0; }
+    .timeline-reason {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--brown);
+      font-style: italic;
+    }
+
+    /* ========== SUGGESTIONS ========== */
+    .suggestions-section { background: var(--white); }
+    .suggestion-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .suggestion-tab {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: none;
+      background: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+    .suggestion-tab:hover { background: var(--green-pale); color: var(--green-dark); }
+    .suggestion-tab.active { font-weight: 600; }
+    .suggestion-tab.active[data-tab="do"] { background: #D4EDDA; color: #155724; }
+    .suggestion-tab.active[data-tab="dont"] { background: var(--red-light); color: #C0392B; }
+    .suggestion-tab.active[data-tab="future"] { background: var(--blue-light); color: var(--blue); }
+    .suggestion-tab.active[data-tab="save"] { background: var(--amber-light); color: #E65100; }
+
+    .suggestion-panel { display: none; animation: fadeIn 0.3s ease; }
+    .suggestion-panel.active { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .suggestion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .suggestion-item:hover { transform: translateX(4px); }
+    .suggestion-item.do { background: #F0FFF4; border-left: 4px solid #28A745; }
+    .suggestion-item.dont { background: #FFF5F5; border-left: 4px solid var(--red); }
+    .suggestion-item.future { background: #F0F7FF; border-left: 4px solid var(--blue); }
+    .suggestion-item.save { background: #FFFBF0; border-left: 4px solid var(--amber); }
+    .suggestion-num {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .do .suggestion-num { background: #D4EDDA; color: #155724; }
+    .dont .suggestion-num { background: var(--red-light); color: #C0392B; }
+    .future .suggestion-num { background: var(--blue-light); color: var(--blue); }
+    .save .suggestion-num { background: var(--amber-light); color: #E65100; }
+    .suggestion-text h4 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+    .suggestion-text p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ========== RISKS ========== */
+    .risks-section { background: var(--bg); }
+    .risk-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .risk-card {
+      padding: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    .risk-card:hover { box-shadow: var(--shadow); }
+    .risk-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--red);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .risk-impact { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; }
+    .risk-fix {
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      color: var(--green-dark);
+    }
+    .risk-fix strong { font-weight: 600; }
+
+    /* ========== CAPACITY ========== */
+    .capacity-section { background: var(--white); }
+    .capacity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .capacity-card {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+    .capacity-card.recommended { border-color: var(--green-light); background: var(--green-pale); }
+    .capacity-people {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .capacity-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .capacity-comfort {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .comfort-high { background: #D4EDDA; color: #155724; }
+    .comfort-good { background: #D4EDDA; color: #155724; }
+    .comfort-ok { background: #FFF3CD; color: #856404; }
+    .comfort-tight { background: var(--red-light); color: #C0392B; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      padding: 48px 0 32px;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-brand h3 {
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .footer-brand h3 span { color: var(--gold); }
+    .footer-brand p { font-size: 0.85rem; max-width: 300px; }
+    .footer-sources h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .footer-sources a {
+      display: block;
+      font-size: 0.8rem;
+      padding: 3px 0;
+      color: rgba(255,255,255,0.4);
+      transition: var(--transition);
+    }
+    .footer-sources a:hover { color: var(--gold); }
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* ========== BACK TO TOP ========== */
+    .back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      border: none;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+    /* ========== SCROLL ANIMATIONS ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .grid-4, .stat-cards, .capacity-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .condition-cards { grid-template-columns: repeat(2, 1fr); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .overview-image { max-height: 300px; }
+      .elec-compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 48px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .stat-card { padding: 20px 16px; }
+      .stat-value { font-size: 1.3rem; }
+      .condition-cards { grid-template-columns: 1fr; }
+      .structure-panel.active { grid-template-columns: 1fr; }
+      .terrain-grid { grid-template-columns: 1fr; }
+      .config-selector { flex-direction: column; align-items: stretch; }
+      .config-btn { min-width: auto; }
+      .config-summary { grid-template-columns: 1fr; }
+      .budget-categories { grid-template-columns: 1fr; }
+      .boundary-grid { grid-template-columns: 1fr; }
+      .risk-cards { grid-template-columns: 1fr; }
+      .capacity-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { gap: 24px; }
+      .footer-content { flex-direction: column; }
+      .timeline::before { left: 16px; }
+      .timeline-item { padding-left: 56px; }
+      .timeline-dot { left: 4px; }
+    }
+    @media (max-width: 480px) {
+      .stat-cards { grid-template-columns: 1fr; }
+      .capacity-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+
+    /* ========== PRINT ========== */
+    @media print {
+      nav, .back-to-top, .scroll-indicator, .hero-cta { display: none; }
+      .hero { min-height: auto; padding: 48px 0; }
+      section { padding: 32px 0; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Apna <span>Ghar</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#structure">Structure</a>
+        <a href="#configurator">Rooms & Budget</a>
+        <a href="#phases">Phases</a>
+        <a href="#suggestions">Tips</a>
+      </div>
+      <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#overview" onclick="closeMobile()">Overview</a>
+    <a href="#conditions" onclick="closeMobile()">Site Conditions</a>
+    <a href="#structure" onclick="closeMobile()">Structure</a>
+    <a href="#configurator" onclick="closeMobile()">Rooms & Budget</a>
+    <a href="#electricity" onclick="closeMobile()">Electricity</a>
+    <a href="#phases" onclick="closeMobile()">Phases</a>
+    <a href="#suggestions" onclick="closeMobile()">Tips & Suggestions</a>
+    <a href="#risks" onclick="closeMobile()">Risks</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Family Proposal 2026</div>
+      <h1>Apna <span>Ghar</span></h1>
+      <p>A practical, low-cost mountain cabin on our village land — for family visits, land protection, and future growth.</p>
+      <a href="#configurator" class="hero-cta">View Budget Breakdown &#8595;</a>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">216</div>
+          <div class="hero-stat-label">Sq Ft Base Cabin</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="heroRooms">1-3</div>
+          <div class="hero-stat-label">Room Options</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">6-10</div>
+          <div class="hero-stat-label">Weeks to Build</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="heroBudget">12-23L</div>
+          <div class="hero-stat-label">PKR Budget Range</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
+
+  <!-- ========== STAT CARDS ========== -->
+  <div class="container">
+    <div class="stat-cards">
+      <div class="stat-card reveal">
+        <div class="stat-icon">&#127968;</div>
+        <div class="stat-value">12x18 ft</div>
+        <div class="stat-label">Main Cabin Size</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">&#128101;</div>
+        <div class="stat-value">2-5</div>
+        <div class="stat-label">People Capacity</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">&#9728;&#65039;</div>
+        <div class="stat-value">Solar</div>
+        <div class="stat-label">Off-Grid Power</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">&#128197;</div>
+        <div class="stat-value">5 Phases</div>
+        <div class="stat-label">Step-by-Step Build</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== OVERVIEW ========== -->
+  <section class="overview" id="overview">
+    <div class="container">
+      <div class="overview-grid reveal">
+        <div class="overview-text">
+          <h2 class="section-title">Why This Project?</h2>
+          <p>Our village land sits unused — exposed to weather, trespassing, and encroachment. This proposal outlines a <strong>practical, low-cost cabin</strong> that serves as:</p>
+          <p><strong>1.</strong> A comfortable shelter for family visits (monthly/quarterly)<br>
+             <strong>2.</strong> A visible marker of active land ownership<br>
+             <strong>3.</strong> A foundation that can be expanded into a full house later</p>
+          <div class="highlight-box">
+            <strong>This is NOT a permanent house.</strong> It's a weather-proof, insulated cabin built on a steel platform — designed to be upgraded over time. Think of it as <strong>Phase 1</strong> of a long-term plan.
+          </div>
+        </div>
+        <div class="overview-image">
+          <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" alt="Mountain cabin near lake and mountains" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SITE CONDITIONS ========== -->
+  <section class="conditions" id="conditions">
+    <div class="container">
+      <h2 class="section-title reveal">Site Conditions</h2>
+      <p class="section-subtitle reveal">Understanding the land helps us build smart and avoid costly mistakes.</p>
+      <div class="condition-cards">
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#9968;&#65039;</div>
+          <h4>Sloped Terrain</h4>
+          <p>Roadside but downward sloped with natural terraces. Requires site leveling and retaining walls before construction.</p>
+        </div>
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#127784;&#65039;</div>
+          <h4>Heavy Snowfall</h4>
+          <p>Frequent rain and heavy snow in winter. Roof must have steep pitch (30&deg;+) for snow shedding. Structure must handle snow loads.</p>
+        </div>
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#127777;&#65039;</div>
+          <h4>Cold Climate</h4>
+          <p>Winters are harsh — heating is essential. Insulation is non-negotiable. Bare metal walls won't work here.</p>
+        </div>
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#9889;</div>
+          <h4>WAPDA Nearby</h4>
+          <p>Adjacent house has a WAPDA electricity connection. Grid connection is possible but may take months to process.</p>
+        </div>
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#127795;</div>
+          <h4>Natural Privacy</h4>
+          <p>Surrounded by trees providing natural windbreak, screening, and erosion prevention. Keep them — they're an asset.</p>
+        </div>
+        <div class="condition-card reveal">
+          <div class="condition-icon">&#128739;&#65039;</div>
+          <h4>Road Access</h4>
+          <p>Land is road-adjacent, but slope means we need stone/concrete steps from road level down to the build site.</p>
+        </div>
+      </div>
+      <div class="condition-alert reveal">
+        <strong>&#9888;&#65039; Key Implication:</strong> The sloped terrain and heavy snowfall demand a <strong>raised, reinforced structure</strong> with proper drainage, insulation, and snow-load capacity. Budget must account for <strong>terrain preparation</strong> — this is the most underestimated cost in hilly areas.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STRUCTURE ========== -->
+  <section class="structure-section" id="structure">
+    <div class="container">
+      <h2 class="section-title reveal">Proposed Structure</h2>
+      <p class="section-subtitle reveal">Everything you need for a comfortable, weather-safe stay.</p>
+
+      <div class="structure-tabs reveal">
+        <button class="structure-tab active" onclick="showStructure('cabin')">&#127968; Main Cabin</button>
+        <button class="structure-tab" onclick="showStructure('washroom')">&#128703; Washroom</button>
+        <button class="structure-tab" onclick="showStructure('water')">&#128167; Water System</button>
+        <button class="structure-tab" onclick="showStructure('kitchen')">&#127859; Kitchen Setup</button>
+        <button class="structure-tab" onclick="showStructure('heating')">&#128293; Heating</button>
+      </div>
+
+      <!-- CABIN PANEL -->
+      <div class="structure-panel active" id="panel-cabin">
+        <div class="structure-details">
+          <h3>Main Cabin — 12 x 18 ft</h3>
+          <ul class="spec-list">
+            <li><span class="spec-icon">&#128207;</span><span><strong>Size:</strong> 12 ft x 18 ft (216 sq ft) — expandable with additional rooms</span></li>
+            <li><span class="spec-icon">&#127959;&#65039;</span><span><strong>Foundation:</strong> Elevated on steel stilts (3-5 ft above ground) to protect from rain, snow, and moisture</span></li>
+            <li><span class="spec-icon">&#129521;</span><span><strong>Walls:</strong> Insulated sandwich panels or GI sheets + thermopore/polystyrene layer. Bare GI alone won't work in cold climate</span></li>
+            <li><span class="spec-icon">&#127978;</span><span><strong>Roof:</strong> Steep-slope galvanized steel (30&deg;+ pitch) with overhang to protect walls from rain and snow</span></li>
+            <li><span class="spec-icon">&#129717;</span><span><strong>Floor:</strong> Marine plywood or composite board — moisture-resistant, won't warp like regular plywood</span></li>
+            <li><span class="spec-icon">&#128682;</span><span><strong>Door & Windows:</strong> Lockable steel door, 2-3 windows with double-layer glass or acrylic for insulation</span></li>
+          </ul>
+        </div>
+        <div class="structure-image">
+          <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Wooden cabin in the forest" loading="lazy">
+        </div>
+      </div>
+
+      <!-- WASHROOM PANEL -->
+      <div class="structure-panel" id="panel-washroom">
+        <div class="structure-details">
+          <h3>Washroom — 5 x 6 ft</h3>
+          <ul class="spec-list">
+            <li><span class="spec-icon">&#128207;</span><span><strong>Size:</strong> 5 ft x 6 ft (30 sq ft) — attached to cabin or connected via covered walkway</span></li>
+            <li><span class="spec-icon">&#128701;</span><span><strong>Toilet:</strong> Basic squat toilet with water tap. Simple, durable, low maintenance</span></li>
+            <li><span class="spec-icon">&#128688;</span><span><strong>Septic Tank:</strong> 3x3x4 ft lined pit or prefab septic — mandatory. Open drainage is not an option</span></li>
+            <li><span class="spec-icon">&#128168;</span><span><strong>Ventilation:</strong> Small window or vent pipe to prevent moisture buildup</span></li>
+            <li><span class="spec-icon">&#129521;</span><span><strong>Walls:</strong> Same material as cabin — GI sheets or cement blocks for durability</span></li>
+          </ul>
+        </div>
+        <div class="structure-image">
+          <div class="img-fallback" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB);">&#128703;</div>
+        </div>
+      </div>
+
+      <!-- WATER PANEL -->
+      <div class="structure-panel" id="panel-water">
+        <div class="structure-details">
+          <h3>Water System</h3>
+          <ul class="spec-list">
+            <li><span class="spec-icon">&#128167;</span><span><strong>Tank:</strong> 1000-liter plastic water tank (Dura Max, Master, or equivalent) — PKR 12,000-20,000</span></li>
+            <li><span class="spec-icon">&#11014;&#65039;</span><span><strong>Platform:</strong> Raised on steel/wood platform (6-8 ft) for gravity-fed water flow</span></li>
+            <li><span class="spec-icon">&#129526;</span><span><strong>Piping:</strong> PVC piping to cabin kitchen tap + washroom</span></li>
+            <li><span class="spec-icon">&#127754;</span><span><strong>Source:</strong> Nearby spring/stream (common in villages) or manual filling from neighbor's supply</span></li>
+            <li><span class="spec-icon">&#128161;</span><span><strong>Tip:</strong> Consider a rainwater harvesting gutter — high rainfall area means free water supplement</span></li>
+          </ul>
+        </div>
+        <div class="structure-image">
+          <div class="img-fallback" style="background: linear-gradient(135deg, #E3F2FD, #90CAF9);">&#128167;</div>
+        </div>
+      </div>
+
+      <!-- KITCHEN PANEL -->
+      <div class="structure-panel" id="panel-kitchen">
+        <div class="structure-details">
+          <h3>Cooking Setup</h3>
+          <ul class="spec-list">
+            <li><span class="spec-icon">&#127859;</span><span><strong>Stove:</strong> LPG gas cylinder + double-burner stove — most practical for occasional use</span></li>
+            <li><span class="spec-icon">&#128230;</span><span><strong>Cylinder:</strong> Standard LPG cylinder. Buy second-hand to save 40-50%</span></li>
+            <li><span class="spec-icon">&#129717;</span><span><strong>Setup:</strong> Small counter/shelf inside cabin near a window, or under a covered side extension</span></li>
+            <li><span class="spec-icon">&#127869;</span><span><strong>Utensils:</strong> Basic cooking set, plates, glasses — keep stored in cabin permanently</span></li>
+            <li><span class="spec-icon">&#128161;</span><span><strong>Note:</strong> No need for a full kitchen. A simple shelf + stove setup is sufficient for occasional stays</span></li>
+          </ul>
+        </div>
+        <div class="structure-image">
+          <div class="img-fallback" style="background: linear-gradient(135deg, #FFF8E1, #FFE082);">&#127859;</div>
+        </div>
+      </div>
+
+      <!-- HEATING PANEL -->
+      <div class="structure-panel" id="panel-heating">
+        <div class="structure-details">
+          <h3>Heating — Wood Bukhari</h3>
+          <ul class="spec-list">
+            <li><span class="spec-icon">&#128293;</span><span><strong>Type:</strong> Wood-burning bukhari (stove) — the most practical and cheapest heating for a village cabin</span></li>
+            <li><span class="spec-icon">&#129521;</span><span><strong>Chimney:</strong> Metal chimney pipe exiting through roof with heat shield. Proper installation prevents fire hazard</span></li>
+            <li><span class="spec-icon">&#127794;</span><span><strong>Fuel:</strong> Firewood — freely available in forested village areas or very cheap to buy</span></li>
+            <li><span class="spec-icon">&#128176;</span><span><strong>Cost:</strong> PKR 8,000 - 25,000 for bukhari + chimney setup</span></li>
+            <li><span class="spec-icon">&#9888;&#65039;</span><span><strong>Safety:</strong> Must have proper ventilation. Never seal all windows when bukhari is running. CO poisoning is a real risk</span></li>
+          </ul>
+        </div>
+        <div class="structure-image">
+          <img src="https://images.unsplash.com/photo-1543076499-a6133cb932fd?auto=format&fit=crop&w=800&q=80" alt="Cozy cabin with wood stove" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TERRAIN PREPARATION ========== -->
+  <section class="terrain-section" id="terrain">
+    <div class="container">
+      <h2 class="section-title reveal">&#9888;&#65039; Terrain Preparation</h2>
+      <p class="section-subtitle reveal">The most overlooked cost — but skipping it causes the most expensive problems.</p>
+      <div class="terrain-grid">
+        <div class="terrain-card reveal">
+          <h4>&#9935;&#65039; Site Clearing</h4>
+          <p>Remove bushes, rocks, and debris. Level a flat pad for the cabin footprint on the terraced slope.</p>
+        </div>
+        <div class="terrain-card reveal">
+          <h4>&#129521; Retaining Wall</h4>
+          <p>Dry stone or concrete block wall to hold the terrace edge. Use local stone — it's free and more durable than concrete blocks.</p>
+        </div>
+        <div class="terrain-card reveal">
+          <h4>&#129406; Access Pathway</h4>
+          <p>Stone or concrete steps from road level down to cabin. Essential for safety in rain and snow conditions.</p>
+        </div>
+        <div class="terrain-card reveal">
+          <h4>&#128167; Drainage Channel</h4>
+          <p>Divert rainwater away from cabin foundation. Without this, water pools under stilts and erodes the slope.</p>
+        </div>
+      </div>
+      <div class="terrain-warning reveal">
+        <span class="warn-icon">&#128680;</span>
+        <p><strong>Do NOT skip terrain prep to save money.</strong> Water damage from poor drainage or slope erosion will cost 3-5x more to fix later. One monsoon season without proper drainage can undermine your entire foundation. Budget: PKR 80,000 - 2,00,000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAPACITY ========== -->
+  <section class="capacity-section" id="capacity">
+    <div class="container">
+      <h2 class="section-title reveal">Who Can Stay?</h2>
+      <p class="section-subtitle reveal">A 12x18 ft room (216 sq ft) per room — here's what works comfortably.</p>
+      <div class="capacity-grid">
+        <div class="capacity-card reveal">
+          <div class="capacity-people">2</div>
+          <div class="capacity-desc">Adults (couple)</div>
+          <span class="capacity-comfort comfort-high">Very Comfortable</span>
+        </div>
+        <div class="capacity-card recommended reveal">
+          <div class="capacity-people">2+2</div>
+          <div class="capacity-desc">Adults + Children</div>
+          <span class="capacity-comfort comfort-good">Ideal Family</span>
+        </div>
+        <div class="capacity-card reveal">
+          <div class="capacity-people">4</div>
+          <div class="capacity-desc">Adults (short stay)</div>
+          <span class="capacity-comfort comfort-ok">Manageable</span>
+        </div>
+        <div class="capacity-card reveal">
+          <div class="capacity-people">5+</div>
+          <div class="capacity-desc">Floor mattresses only</div>
+          <span class="capacity-comfort comfort-tight">Tight</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROOM CONFIGURATOR + BUDGET ========== -->
+  <section class="configurator" id="configurator">
+    <div class="container">
+      <h2 class="section-title reveal" style="text-align:center;">How Many Rooms?</h2>
+      <p class="section-subtitle reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Select your configuration — the entire budget updates automatically.</p>
+
+      <div class="config-selector reveal">
+        <button class="config-btn active" onclick="selectRooms(1)">
+          <span class="config-rooms">1</span>
+          <span class="config-label">Room</span>
+          <span class="config-size">12x18 ft (216 sqft)</span>
+        </button>
+        <button class="config-btn" onclick="selectRooms(2)">
+          <span class="config-rooms">2</span>
+          <span class="config-label">Rooms</span>
+          <span class="config-size">+12x12 ft (360 sqft total)</span>
+        </button>
+        <button class="config-btn" onclick="selectRooms(3)">
+          <span class="config-rooms">3</span>
+          <span class="config-label">Rooms</span>
+          <span class="config-size">+2x 12x12 ft (504 sqft total)</span>
+        </button>
+      </div>
+
+      <div class="config-summary reveal">
+        <div class="summary-card total-area">
+          <div class="summary-value" id="totalArea">216 sqft</div>
+          <div class="summary-label">Total Area</div>
+        </div>
+        <div class="summary-card total-cost">
+          <div class="summary-value" id="totalCostQuick">12.5 - 23.5 Lakh</div>
+          <div class="summary-label">Estimated Budget (PKR)</div>
+        </div>
+        <div class="summary-card total-time">
+          <div class="summary-value" id="totalTime">6-10 Weeks</div>
+          <div class="summary-label">Build Timeline</div>
+        </div>
+      </div>
+
+      <!-- BUDGET BREAKDOWN -->
+      <div class="budget-section reveal" id="budget">
+        <h3 style="font-size:1.4rem; color:var(--green-dark); margin-bottom:24px; text-align:center;">Detailed Budget Breakdown</h3>
+
+        <div class="budget-categories" id="budgetGrid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="room-addition-note" id="roomNote" style="display:none;">
+          <h4>&#128204; Per Additional Room Cost</h4>
+          <p id="roomNoteText">Each extra room (12x12 ft) adds approximately PKR 4.7 - 7.8 Lakh to the base budget. This includes steel frame extension, insulated walls, roof, floor, door/window, additional labor, solar upgrade, and extended plumbing.</p>
+        </div>
+
+        <div class="budget-grand-total reveal" id="grandTotal">
+          <div class="grand-label">Estimated Grand Total</div>
+          <div class="grand-amount" id="grandAmount">PKR 12,52,500 - 23,47,500</div>
+          <div class="grand-sub" id="grandLakh">Approximately 12.5 - 23.5 Lakh</div>
+        </div>
+
+        <div class="budget-note reveal">
+          <span>&#128161;</span>
+          <span>Prices are based on 2025-2026 Pakistan market rates. Steel prices fluctuate 5-7% seasonally — buy during Oct-Mar for better rates. Always get 2-3 local quotes before committing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ELECTRICITY ========== -->
+  <section class="electricity" id="electricity">
+    <div class="container">
+      <h2 class="section-title reveal">Electricity Options</h2>
+      <p class="section-subtitle reveal">Two paths — start with one, upgrade to the other later.</p>
+
+      <div class="elec-compare reveal">
+        <div class="elec-card solar recommended">
+          <div class="elec-card-header">
+            <span class="recommended-badge">&#9733; Recommended to Start</span>
+            <h3>&#9728;&#65039; Solar Off-Grid</h3>
+            <div class="elec-price">PKR 85,000 - 1,75,000</div>
+          </div>
+          <div class="elec-card-body">
+            <table>
+              <tr><td>Solar Panels</td><td>2x150W or 1x300W</td></tr>
+              <tr><td>Battery</td><td>100-150Ah Deep Cycle</td></tr>
+              <tr><td>Inverter</td><td>500-1000W Pure Sine</td></tr>
+              <tr><td>Monthly Cost</td><td>PKR 0</td></tr>
+              <tr><td>Brands</td><td>Jinko, Longi, JA Solar</td></tr>
+            </table>
+            <ul class="elec-pros">
+              <li>&#10003; No monthly bills — zero running cost</li>
+              <li>&#10003; Works even during grid failures</li>
+              <li>&#10003; Powers lights, phones, fan, laptop</li>
+              <li>&#10007; Cannot run heater, iron, heavy loads</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="elec-card wapda">
+          <div class="elec-card-header">
+            <span class="recommended-badge">Future Upgrade</span>
+            <h3>&#9889; WAPDA Grid</h3>
+            <div class="elec-price">PKR 58,500 - 1,45,000</div>
+          </div>
+          <div class="elec-card-body">
+            <table>
+              <tr><td>Meter + Fees</td><td>PKR 8,500 - 25,000</td></tr>
+              <tr><td>Line Extension</td><td>PKR 30,000 - 80,000</td></tr>
+              <tr><td>Internal Wiring</td><td>PKR 20,000 - 40,000</td></tr>
+              <tr><td>Monthly Bill</td><td>PKR 1,000 - 2,000+</td></tr>
+              <tr><td>Application Time</td><td>2-6 months (rural)</td></tr>
+            </table>
+            <ul class="elec-pros">
+              <li>&#10003; Unlimited power capacity</li>
+              <li>&#10003; Can run heavy appliances</li>
+              <li>&#10003; Stable for longer stays</li>
+              <li>&#10007; Monthly bills even when not using</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="elec-recommendation reveal">
+        <p><strong>Strategy:</strong> Install solar now for immediate independence. Apply for WAPDA meter in parallel — the application takes months in villages, so start early even if you don't need grid power yet. Run empty conduits in walls during construction to make future wiring easy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOUNDARY & SECURITY ========== -->
+  <section class="boundary-section" id="boundary">
+    <div class="container">
+      <h2 class="section-title reveal">Land Protection & Boundary</h2>
+      <p class="section-subtitle reveal">Fence the land BEFORE you build. Unfenced village land invites encroachment.</p>
+      <div class="boundary-grid">
+        <div class="boundary-item reveal">
+          <div class="boundary-icon">&#129717;</div>
+          <div>
+            <h4>Barbed Wire Fencing</h4>
+            <p>3-4 strand galvanized barbed wire, ~100-150m perimeter. Posts every 8-10 ft cemented into ground.</p>
+            <div class="boundary-cost">PKR 40,000 - 80,000</div>
+          </div>
+        </div>
+        <div class="boundary-item reveal">
+          <div class="boundary-icon">&#128682;</div>
+          <div>
+            <h4>Steel Lockable Gate</h4>
+            <p>4-5 ft wide steel/iron gate with padlock. Main entry point from road. Prevents unauthorized access.</p>
+            <div class="boundary-cost">PKR 25,000 - 50,000</div>
+          </div>
+        </div>
+        <div class="boundary-item reveal">
+          <div class="boundary-icon">&#129521;</div>
+          <div>
+            <h4>Concrete Fence Posts</h4>
+            <p>Cemented posts at regular intervals to hold barbed wire. Lasts 10+ years without maintenance.</p>
+            <div class="boundary-cost">PKR 15,000 - 30,000</div>
+          </div>
+        </div>
+        <div class="boundary-item reveal">
+          <div class="boundary-icon">&#128220;</div>
+          <div>
+            <h4>Signboard</h4>
+            <p>"Private Property" / Owner name board at gate. Visible identification of ownership — simple but important.</p>
+            <div class="boundary-cost">PKR 2,000 - 5,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHASES TIMELINE ========== -->
+  <section class="phases-section" id="phases">
+    <div class="container">
+      <h2 class="section-title reveal" style="text-align:center;">Build in 5 Phases</h2>
+      <p class="section-subtitle reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Phase-wise execution manages cash flow and allows adjustments along the way.</p>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-title">&#128274; Secure the Land</span>
+              <span class="timeline-cost">PKR 1 - 2 Lakh</span>
+            </div>
+            <div class="timeline-duration">&#128197; Timeline: 1-2 weeks</div>
+            <ul class="timeline-tasks">
+              <li>Boundary fencing + lockable gate</li>
+              <li>Signboard with owner details</li>
+              <li>Basic site clearing</li>
+            </ul>
+            <div class="timeline-reason">Why first: Protects land immediately, shows active ownership to neighbors</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-title">&#9935;&#65039; Prepare the Site</span>
+              <span class="timeline-cost">PKR 1 - 2.5 Lakh</span>
+            </div>
+            <div class="timeline-duration">&#128197; Timeline: 1-2 weeks</div>
+            <ul class="timeline-tasks">
+              <li>Terrain leveling and retaining wall</li>
+              <li>Drainage channels around build site</li>
+              <li>Access steps from road to cabin level</li>
+            </ul>
+            <div class="timeline-reason">Why second: Foundation work must be done before any structure goes up</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-title">&#127959;&#65039; Build the Cabin</span>
+              <span class="timeline-cost">PKR 5 - 8 Lakh</span>
+            </div>
+            <div class="timeline-duration">&#128197; Timeline: 3-5 weeks (main expense)</div>
+            <ul class="timeline-tasks">
+              <li>Steel stilt structure + marine plywood floor</li>
+              <li>Insulated walls + steep-slope snow-safe roof</li>
+              <li>Doors, windows, bukhari installation</li>
+            </ul>
+            <div class="timeline-reason">Get quotes from 2-3 local contractors. Pay in milestones: 30% advance, 40% mid, 30% completion</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-title">&#128703; Washroom + Water</span>
+              <span class="timeline-cost">PKR 1.5 - 2.5 Lakh</span>
+            </div>
+            <div class="timeline-duration">&#128197; Timeline: 1-2 weeks (can overlap with Phase 3)</div>
+            <ul class="timeline-tasks">
+              <li>Washroom structure + septic tank</li>
+              <li>Water tank on raised platform</li>
+              <li>PVC plumbing to cabin + washroom</li>
+            </ul>
+            <div class="timeline-reason">Can run in parallel with cabin construction to save time</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-title">&#9728;&#65039; Power + Interior</span>
+              <span class="timeline-cost">PKR 1.5 - 2.5 Lakh</span>
+            </div>
+            <div class="timeline-duration">&#128197; Timeline: 1 week</div>
+            <ul class="timeline-tasks">
+              <li>Solar panel system installation</li>
+              <li>Interior setup (furniture, cooking, bedding)</li>
+              <li>Apply for WAPDA meter (parallel process)</li>
+            </ul>
+            <div class="timeline-reason">Final phase — after this, the cabin is fully livable</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:40px;" class="reveal">
+        <div style="display:inline-block; padding:16px 32px; background:var(--cream); border-radius:var(--radius); font-size:0.95rem;">
+          <strong>Best time to start:</strong> March-April (after snow melts, before monsoon) &nbsp;|&nbsp; <strong>Total:</strong> 6-10 weeks
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SUGGESTIONS ========== -->
+  <section class="suggestions-section" id="suggestions">
+    <div class="container">
+      <h2 class="section-title reveal">Tips & Suggestions</h2>
+      <p class="section-subtitle reveal">Practical advice from construction research and hilly area best practices.</p>
+
+      <div class="suggestion-tabs reveal">
+        <button class="suggestion-tab active" data-tab="do" onclick="showSuggestion('do')">&#10003; Do This</button>
+        <button class="suggestion-tab" data-tab="dont" onclick="showSuggestion('dont')">&#10007; Avoid This</button>
+        <button class="suggestion-tab" data-tab="future" onclick="showSuggestion('future')">&#128302; Future-Proofing</button>
+        <button class="suggestion-tab" data-tab="save" onclick="showSuggestion('save')">&#128176; Save Money</button>
+      </div>
+
+      <!-- DO Panel -->
+      <div class="suggestion-panel active" id="suggest-do">
+        <div class="suggestion-item do">
+          <span class="suggestion-num">1</span>
+          <div class="suggestion-text">
+            <h4>Get 2-3 Local Quotes</h4>
+            <p>Village welders/mistris often charge less than city contractors. Compare prices but also verify their past work quality.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">2</span>
+          <div class="suggestion-text">
+            <h4>Use Local Stone for Retaining Walls</h4>
+            <p>Free or very cheap in hilly areas. Dry stone walls are traditional, durable, and drain water naturally — better than concrete blocks.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">3</span>
+          <div class="suggestion-text">
+            <h4>Insulate the Cabin</h4>
+            <p>Non-negotiable in cold/snowy areas. Thermopore sheets (2-3 inch) between double walls cost ~PKR 30,000-50,000 but make the cabin actually livable in winter.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">4</span>
+          <div class="suggestion-text">
+            <h4>Install Bukhari Properly</h4>
+            <p>Chimney must exit through roof with a heat shield. Improper wood stove installation is the #1 fire hazard in mountain cabins.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">5</span>
+          <div class="suggestion-text">
+            <h4>Use Marine Plywood for Floor</h4>
+            <p>Regular plywood warps and rots in humid/snowy conditions within a year. Marine plywood costs more upfront but lasts 5-10x longer.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">6</span>
+          <div class="suggestion-text">
+            <h4>Paint Steel with Anti-Rust Primer</h4>
+            <p>Two coats minimum on ALL steel. Unpainted steel in a rainy/snowy area starts rusting within months. This is a small cost that saves the structure.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">7</span>
+          <div class="suggestion-text">
+            <h4>Keep Trees Around the Cabin</h4>
+            <p>They provide natural windbreak, privacy, noise reduction, and prevent soil erosion on sloped land. Don't cut them for the build.</p>
+          </div>
+        </div>
+        <div class="suggestion-item do">
+          <span class="suggestion-num">8</span>
+          <div class="suggestion-text">
+            <h4>Dig Septic Tank Properly</h4>
+            <p>A simple soak pit (3x3x4 ft, lined with bricks, covered with slab) costs very little but prevents serious sanitation and smell problems.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DON'T Panel -->
+      <div class="suggestion-panel" id="suggest-dont">
+        <div class="suggestion-item dont">
+          <span class="suggestion-num">1</span>
+          <div class="suggestion-text">
+            <h4>Don't Skip Terrain Prep</h4>
+            <p>Saving PKR 1-2 lakh on terrain work leads to PKR 5-10 lakh in water damage and foundation repairs within 1-2 monsoon seasons.</p>
+          </div>
+        </div>
+        <div class="suggestion-item dont">
+          <span class="suggestion-num">2</span>
+          <div class="suggestion-text">
+            <h4>Don't Use Bare GI Sheets as Walls</h4>
+            <p>GI sheets without insulation conduct heat and cold directly — freezing in winter, creates condensation, and feels like living inside a tin can.</p>
+          </div>
+        </div>
+        <div class="suggestion-item dont">
+          <span class="suggestion-num">3</span>
+          <div class="suggestion-text">
+            <h4>Don't Build During Monsoon (Jul-Sep)</h4>
+            <p>Rain delays increase costs by 20-30%. Wet foundation work fails. Material transport becomes difficult. Start in March-May or Sep-Nov.</p>
+          </div>
+        </div>
+        <div class="suggestion-item dont">
+          <span class="suggestion-num">4</span>
+          <div class="suggestion-text">
+            <h4>Don't Ignore Drainage</h4>
+            <p>Water flowing under or around stilts erodes the foundation over time. Simple drainage channels cost very little but prevent catastrophic damage.</p>
+          </div>
+        </div>
+        <div class="suggestion-item dont">
+          <span class="suggestion-num">5</span>
+          <div class="suggestion-text">
+            <h4>Don't Oversize for Occasional Use</h4>
+            <p>12x18 is sufficient for 1 room. Bigger means more: materials, heating fuel, maintenance, and unused space 90% of the time.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUTURE Panel -->
+      <div class="suggestion-panel" id="suggest-future">
+        <div class="suggestion-item future">
+          <span class="suggestion-num">1</span>
+          <div class="suggestion-text">
+            <h4>Make Platform Slightly Larger (14x20)</h4>
+            <p>Extra 2 ft on each side costs very little now but allows adding a covered veranda later without rebuilding the entire platform.</p>
+          </div>
+        </div>
+        <div class="suggestion-item future">
+          <span class="suggestion-num">2</span>
+          <div class="suggestion-text">
+            <h4>Run Empty PVC Conduits in Walls</h4>
+            <p>During construction, embed empty pipes in walls. Later, you can pull WAPDA wiring through them without breaking walls.</p>
+          </div>
+        </div>
+        <div class="suggestion-item future">
+          <span class="suggestion-num">3</span>
+          <div class="suggestion-text">
+            <h4>Pour a Concrete Pad Nearby</h4>
+            <p>A small concrete pad near the cabin can serve as future vehicle parking, outdoor seating area, or foundation for an additional room.</p>
+          </div>
+        </div>
+        <div class="suggestion-item future">
+          <span class="suggestion-num">4</span>
+          <div class="suggestion-text">
+            <h4>Rainwater Harvesting Gutter</h4>
+            <p>In a high-rainfall area, a simple gutter-to-tank setup can supplement your water supply for free. Costs ~PKR 5,000-10,000 to add.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAVE MONEY Panel -->
+      <div class="suggestion-panel" id="suggest-save">
+        <div class="suggestion-item save">
+          <span class="suggestion-num">1</span>
+          <div class="suggestion-text">
+            <h4>Buy Steel in Off-Peak Season (Oct-Mar)</h4>
+            <p>Steel and GI sheet prices drop 5-7% in winter. Since steel is your biggest material cost, this alone saves PKR 20,000-40,000.</p>
+          </div>
+        </div>
+        <div class="suggestion-item save">
+          <span class="suggestion-num">2</span>
+          <div class="suggestion-text">
+            <h4>Source Heavy Materials Locally</h4>
+            <p>Sand, gravel, stone are available locally in hilly areas. Transport is the biggest cost for heavy materials — minimize the distance.</p>
+          </div>
+        </div>
+        <div class="suggestion-item save">
+          <span class="suggestion-num">3</span>
+          <div class="suggestion-text">
+            <h4>Hire Village Labor</h4>
+            <p>Local mistris charge less than city contractors, know the terrain better, and don't need accommodation. Save 15-25% on labor costs.</p>
+          </div>
+        </div>
+        <div class="suggestion-item save">
+          <span class="suggestion-num">4</span>
+          <div class="suggestion-text">
+            <h4>Buy Second-Hand LPG Cylinder</h4>
+            <p>A used cylinder saves 40-50% vs new. For occasional cooking, a used cylinder in good condition works perfectly fine.</p>
+          </div>
+        </div>
+        <div class="suggestion-item save">
+          <span class="suggestion-num">5</span>
+          <div class="suggestion-text">
+            <h4>Consider Prefab Sandwich Panels</h4>
+            <p>Instead of separate GI + insulation + labor, prefab panels come pre-insulated. Faster installation, less labor, better insulation. Companies like Silver Steel Mills deliver to remote areas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RISKS ========== -->
+  <section class="risks-section" id="risks">
+    <div class="container">
+      <h2 class="section-title reveal">Risk Factors</h2>
+      <p class="section-subtitle reveal">Know what can go wrong — and how to handle it.</p>
+      <div class="risk-cards">
+        <div class="risk-card reveal">
+          <h4>&#128200; Material Price Inflation</h4>
+          <p class="risk-impact">Steel and cement prices can jump 10-15% in peak construction season.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Buy materials early, especially steel. Lock in prices with suppliers.</div>
+        </div>
+        <div class="risk-card reveal">
+          <h4>&#127783;&#65039; Monsoon / Snow Delays</h4>
+          <p class="risk-impact">Weather can halt construction for weeks, extending timeline and cost.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Build in spring (Mar-May) or autumn (Sep-Nov). Avoid Jul-Sep.</div>
+        </div>
+        <div class="risk-card reveal">
+          <h4>&#9968;&#65039; Terrain Surprises</h4>
+          <p class="risk-impact">Unexpected rock, high water table, or unstable soil during excavation.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Survey the specific build spot before committing. Talk to neighbors about their experience.</div>
+        </div>
+        <div class="risk-card reveal">
+          <h4>&#128275; Material Theft During Build</h4>
+          <p class="risk-impact">Unattended materials at remote sites are targets for theft.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Store at neighbor's house. Deliver materials in phases, not all at once.</div>
+        </div>
+        <div class="risk-card reveal">
+          <h4>&#128104;&#8205;&#128295; Contractor Abandonment</h4>
+          <p class="risk-impact">Contractor may leave mid-project for a higher-paying job.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Pay in milestones (30-40-30), never 100% upfront. Get a written agreement.</div>
+        </div>
+        <div class="risk-card reveal">
+          <h4>&#128059; Wild Animal Damage</h4>
+          <p class="risk-impact">Animals can damage fencing, wiring, or stored items.</p>
+          <div class="risk-fix"><strong>Mitigation:</strong> Proper fencing, elevated structure, lockable storage. Most damage is preventable.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Apna <span>Ghar</span></h3>
+          <p>A family proposal for building a practical, low-cost mountain cabin on our village land. Designed for occasional visits with future expansion in mind.</p>
+          <p style="margin-top:16px; font-size:0.8rem; opacity:0.6;">Prices estimated based on 2025-2026 Pakistan market rates. Always get local quotes before finalizing.</p>
+        </div>
+        <div class="footer-sources">
+          <h4>Sources & References</h4>
+          <a href="https://afaqahmadconstructions.com/2025/09/30/cement-steel-and-brick-price/" target="_blank">Construction Material Prices 2025</a>
+          <a href="https://avenirdevelopments.com/house-construction-cost/" target="_blank">House Construction Calculator 2026</a>
+          <a href="https://brieflyshort.com/gi-sheet-price/" target="_blank">GI Sheet Prices Pakistan 2025</a>
+          <a href="https://w11stop.com/solar" target="_blank">Solar Panel Prices 2026</a>
+          <a href="https://alphasolar.com.pk/solar-packages/" target="_blank">Solar System Packages</a>
+          <a href="https://onlinegepcobill.pk/gepco-new-meter-charges/" target="_blank">WAPDA New Meter Charges</a>
+          <a href="https://brightenergy.com.pk/barbed-wire-fence-price-in-pakistan/" target="_blank">Barbed Wire Fence Costs</a>
+          <a href="https://duramax.pk/water-tank-prices-in-pakistan/" target="_blank">Water Tank Prices</a>
+          <a href="https://www.graana.com/blog/construction-work-labour-rates/" target="_blank">Labour Rates Pakistan</a>
+          <a href="https://abs-developers.com/blogs/news/per-square-foot-construction-cost-pakistan" target="_blank">Per Sq Ft Construction Cost</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Apna Ghar Proposal &mdash; Created February 2026 &mdash; Images from <a href="https://unsplash.com" target="_blank" style="color:var(--gold);">Unsplash</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    /* =====================================================
+       PROPOSAL CONFIGURATION — EDIT PRICES HERE
+       =====================================================
+       To update any price, simply change the min/max values below.
+       The entire website will recalculate automatically.
+       All amounts are in PKR (Pakistani Rupees).
+    ===================================================== */
+
+    const CONFIG = {
+      // ---- BASE COSTS (included in every configuration) ----
+      baseCosts: [
+        { id: 'terrain',   label: 'Terrain Preparation',    icon: '\u26CF\uFE0F', min: 80000,  max: 200000, category: 'sitework' },
+        { id: 'structure',  label: 'Steel Structure + Floor', icon: '\uD83C\uDFD7\uFE0F', min: 300000, max: 450000, category: 'structure' },
+        { id: 'walls',     label: 'Walls + Insulated Roof',  icon: '\uD83E\uDDF1', min: 200000, max: 350000, category: 'structure' },
+        { id: 'washroom',  label: 'Washroom + Septic Tank',  icon: '\uD83D\uDEBF', min: 105000, max: 190000, category: 'facilities' },
+        { id: 'water',     label: 'Water System (1000L)',     icon: '\uD83D\uDCA7', min: 40000,  max: 65000,  category: 'utilities' },
+        { id: 'solar',     label: 'Solar Electricity',        icon: '\u2600\uFE0F', min: 85000,  max: 175000, category: 'utilities' },
+        { id: 'boundary',  label: 'Boundary Fence + Gate',    icon: '\uD83D\uDD12', min: 102000, max: 205000, category: 'sitework' },
+        { id: 'heating',   label: 'Heating (Bukhari)',        icon: '\uD83D\uDD25', min: 8000,   max: 25000,  category: 'facilities' },
+        { id: 'interior',  label: 'Interior + Kitchen Setup', icon: '\uD83E\uDE91', min: 40000,  max: 75000,  category: 'interior' },
+      ],
+
+      // ---- COST PER ADDITIONAL ROOM (12x12 ft each) ----
+      perRoom: [
+        { id: 'rm_structure', label: 'Steel Frame Extension',  min: 180000, max: 280000 },
+        { id: 'rm_walls',     label: 'Walls + Roof Extension', min: 120000, max: 200000 },
+        { id: 'rm_floor',     label: 'Marine Plywood Floor',   min: 25000,  max: 45000 },
+        { id: 'rm_door',      label: 'Door + Window',          min: 15000,  max: 25000 },
+        { id: 'rm_labor',     label: 'Additional Labor',       min: 80000,  max: 130000 },
+        { id: 'rm_solar',     label: 'Solar Capacity Upgrade', min: 40000,  max: 80000 },
+        { id: 'rm_plumbing',  label: 'Extended Plumbing',      min: 10000,  max: 20000 },
+      ],
+
+      // ---- OVERHEAD COSTS ----
+      labor:     { label: 'Construction Labor (Base)', min: 137500, max: 262500 },
+      transport: { label: 'Material Transport',        min: 40000,  max: 80000 },
+      contingencyPercent: 12.5,
+
+      // ---- CATEGORY COLORS ----
+      categories: {
+        sitework:   { label: 'Site Work',          color: '#6B8E23' },
+        structure:  { label: 'Main Structure',      color: '#2D6A4F' },
+        utilities:  { label: 'Utilities',           color: '#0077B6' },
+        facilities: { label: 'Facilities',          color: '#E07A5F' },
+        interior:   { label: 'Interior & Comfort',  color: '#D4A373' },
+        overhead:   { label: 'Overhead',            color: '#6C757D' },
+      },
+    };
+
+    /* ===== STATE ===== */
+    let currentRooms = 1;
+
+    /* ===== UTILITY FUNCTIONS ===== */
+    function formatPKR(amount) {
+      amount = Math.round(amount);
+      let str = amount.toString();
+      let lastThree = str.substring(str.length - 3);
+      let rest = str.substring(0, str.length - 3);
+      if (rest !== '') lastThree = ',' + lastThree;
+      let formatted = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree;
+      return 'PKR ' + formatted;
+    }
+
+    function toLakh(amount) {
+      return (amount / 100000).toFixed(1);
+    }
+
+    function formatRange(min, max) {
+      return formatPKR(min) + ' - ' + formatPKR(max);
+    }
+
+    function lakhRange(min, max) {
+      return toLakh(min) + ' - ' + toLakh(max) + ' Lakh';
+    }
+
+    /* ===== CALCULATIONS ===== */
+    function calculate(numRooms) {
+      // Base construction costs
+      let constructionMin = 0, constructionMax = 0;
+      CONFIG.baseCosts.forEach(c => { constructionMin += c.min; constructionMax += c.max; });
+
+      // Per-room additions
+      let roomAddMin = 0, roomAddMax = 0;
+      if (numRooms > 1) {
+        const extra = numRooms - 1;
+        CONFIG.perRoom.forEach(r => { roomAddMin += r.min * extra; roomAddMax += r.max * extra; });
+      }
+
+      const totalConstructionMin = constructionMin + roomAddMin;
+      const totalConstructionMax = constructionMax + roomAddMax;
+
+      // Labor scales slightly with rooms
+      const laborMin = CONFIG.labor.min + (numRooms > 1 ? (numRooms - 1) * 80000 : 0);
+      const laborMax = CONFIG.labor.max + (numRooms > 1 ? (numRooms - 1) * 130000 : 0);
+
+      // Transport scales slightly
+      const transportMin = CONFIG.transport.min + (numRooms > 1 ? (numRooms - 1) * 15000 : 0);
+      const transportMax = CONFIG.transport.max + (numRooms > 1 ? (numRooms - 1) * 20000 : 0);
+
+      const subtotalMin = totalConstructionMin + laborMin + transportMin;
+      const subtotalMax = totalConstructionMax + laborMax + transportMax;
+
+      const contingencyMin = Math.round(subtotalMin * CONFIG.contingencyPercent / 100);
+      const contingencyMax = Math.round(subtotalMax * CONFIG.contingencyPercent / 100);
+
+      const grandMin = subtotalMin + contingencyMin;
+      const grandMax = subtotalMax + contingencyMax;
+
+      return {
+        construction: { min: totalConstructionMin, max: totalConstructionMax },
+        roomAddition: { min: roomAddMin, max: roomAddMax },
+        labor: { min: laborMin, max: laborMax },
+        transport: { min: transportMin, max: transportMax },
+        contingency: { min: contingencyMin, max: contingencyMax },
+        grand: { min: grandMin, max: grandMax },
+        area: 216 + (numRooms > 1 ? (numRooms - 1) * 144 : 0),
+        timeline: numRooms === 1 ? '6-10' : numRooms === 2 ? '8-13' : '10-16',
+      };
+    }
+
+    /* ===== RENDER BUDGET ===== */
+    function renderBudget(numRooms) {
+      const data = calculate(numRooms);
+      const grid = document.getElementById('budgetGrid');
+
+      // Group base costs by category
+      const groups = {};
+      CONFIG.baseCosts.forEach(c => {
+        if (!groups[c.category]) groups[c.category] = [];
+        groups[c.category].push(c);
+      });
+
+      // Add room additions as a group if > 1 room
+      let allGroups = { ...groups };
+
+      // Build HTML
+      let html = '';
+
+      // Render each category
+      Object.keys(allGroups).forEach(catKey => {
+        const cat = CONFIG.categories[catKey];
+        const items = allGroups[catKey];
+        let catMin = 0, catMax = 0;
+        items.forEach(i => { catMin += i.min; catMax += i.max; });
+
+        html += '<div class="budget-cat">';
+        html += '<div class="budget-cat-header">';
+        html += '<span class="budget-cat-title"><span class="cat-dot" style="background:' + cat.color + '"></span>' + cat.label + '</span>';
+        html += '<span class="budget-cat-amount">' + formatRange(catMin, catMax) + '</span>';
+        html += '</div>';
+
+        items.forEach(item => {
+          const pct = Math.round(((item.min + item.max) / 2) / ((data.grand.min + data.grand.max) / 2) * 100);
+          html += '<div class="budget-item">';
+          html += '<span class="budget-item-name">' + item.icon + ' ' + item.label + '</span>';
+          html += '<span class="budget-item-cost">' + formatRange(item.min, item.max) + '</span>';
+          html += '</div>';
+          html += '<div class="budget-bar-wrapper"><div class="budget-bar" style="background:' + cat.color + '; width:' + Math.max(pct * 2, 8) + '%"></div></div>';
+        });
+
+        html += '</div>';
+      });
+
+      // Room additions group
+      if (numRooms > 1) {
+        const extra = numRooms - 1;
+        let addMin = 0, addMax = 0;
+        CONFIG.perRoom.forEach(r => { addMin += r.min * extra; addMax += r.max * extra; });
+
+        html += '<div class="budget-cat" style="border: 2px solid var(--gold); background: var(--cream);">';
+        html += '<div class="budget-cat-header">';
+        html += '<span class="budget-cat-title"><span class="cat-dot" style="background:var(--gold)"></span>Additional Rooms (' + extra + 'x 12x12 ft)</span>';
+        html += '<span class="budget-cat-amount">' + formatRange(addMin, addMax) + '</span>';
+        html += '</div>';
+
+        CONFIG.perRoom.forEach(r => {
+          html += '<div class="budget-item">';
+          html += '<span class="budget-item-name">' + r.label + ' (x' + extra + ')</span>';
+          html += '<span class="budget-item-cost">' + formatRange(r.min * extra, r.max * extra) + '</span>';
+          html += '</div>';
+        });
+
+        html += '</div>';
+      }
+
+      // Overhead group
+      html += '<div class="budget-cat">';
+      html += '<div class="budget-cat-header">';
+      html += '<span class="budget-cat-title"><span class="cat-dot" style="background:var(--text-light)"></span>Overhead (Labor + Transport + Contingency)</span>';
+      html += '<span class="budget-cat-amount">' + formatRange(
+        data.labor.min + data.transport.min + data.contingency.min,
+        data.labor.max + data.transport.max + data.contingency.max
+      ) + '</span>';
+      html += '</div>';
+
+      html += '<div class="budget-item"><span class="budget-item-name">\uD83D\uDC77 Construction Labor</span><span class="budget-item-cost">' + formatRange(data.labor.min, data.labor.max) + '</span></div>';
+      html += '<div class="budget-item"><span class="budget-item-name">\uD83D\uDE9A Material Transport</span><span class="budget-item-cost">' + formatRange(data.transport.min, data.transport.max) + '</span></div>';
+      html += '<div class="budget-item"><span class="budget-item-name">\uD83D\uDEE1\uFE0F Contingency (' + CONFIG.contingencyPercent + '%)</span><span class="budget-item-cost">' + formatRange(data.contingency.min, data.contingency.max) + '</span></div>';
+
+      html += '</div>';
+
+      grid.innerHTML = html;
+
+      // Update summary cards
+      document.getElementById('totalArea').textContent = data.area + ' sqft';
+      document.getElementById('totalCostQuick').textContent = lakhRange(data.grand.min, data.grand.max);
+      document.getElementById('totalTime').textContent = data.timeline + ' Weeks';
+
+      // Update grand total
+      document.getElementById('grandAmount').textContent = formatRange(data.grand.min, data.grand.max);
+      document.getElementById('grandLakh').textContent = 'Approximately ' + lakhRange(data.grand.min, data.grand.max);
+
+      // Room note
+      const roomNote = document.getElementById('roomNote');
+      if (numRooms > 1) {
+        roomNote.style.display = 'block';
+        let perMin = 0, perMax = 0;
+        CONFIG.perRoom.forEach(r => { perMin += r.min; perMax += r.max; });
+        document.getElementById('roomNoteText').textContent =
+          'Each additional room (12x12 ft) adds approximately ' + lakhRange(perMin, perMax) +
+          ' to the base budget. This includes steel frame, insulated walls, roof, floor, door/window, labor, solar upgrade, and plumbing.';
+      } else {
+        roomNote.style.display = 'none';
+      }
+
+      // Animate bars
+      setTimeout(() => {
+        document.querySelectorAll('.budget-bar').forEach(bar => {
+          bar.style.transition = 'width 1s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+      }, 100);
+    }
+
+    /* ===== ROOM SELECTOR ===== */
+    function selectRooms(n) {
+      currentRooms = n;
+      document.querySelectorAll('.config-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === n - 1);
+      });
+      renderBudget(n);
+    }
+
+    /* ===== STRUCTURE TABS ===== */
+    function showStructure(name) {
+      document.querySelectorAll('.structure-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.structure-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    /* ===== SUGGESTION TABS ===== */
+    function showSuggestion(name) {
+      document.querySelectorAll('.suggestion-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.suggestion-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('suggest-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    /* ===== MOBILE MENU ===== */
+    function toggleMobile() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMobile() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    /* ===== SCROLL EFFECTS ===== */
+    window.addEventListener('scroll', () => {
+      // Navbar
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+
+      // Back to top
+      const btn = document.getElementById('backToTop');
+      btn.classList.toggle('visible', window.scrollY > 500);
+    });
+
+    /* ===== SCROLL REVEAL ANIMATION ===== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ===== INITIAL RENDER ===== */
+    renderBudget(1);
+  </script>
+</body>
+</html>
